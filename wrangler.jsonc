@@ -1,0 +1,6 @@
+{
+  "name": "comp229-project-part2",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./client/dist" },
+  "previews": {}
+}
