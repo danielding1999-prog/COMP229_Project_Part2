@@ -17,7 +17,14 @@ const __dirname = path.dirname(__filename);
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(helmet({ crossOriginResourcePolicy: false }));
+const allowEmbed = process.env.ALLOW_EMBED === 'true';
+app.use(helmet({
+  crossOriginResourcePolicy: false,
+  ...(allowEmbed && {
+    frameguard: false,
+    contentSecurityPolicy: { directives: { ...helmet.contentSecurityPolicy.getDefaultDirectives(), 'frame-ancestors': ['*'] } },
+  }),
+}));
 app.use(compression());
 app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }));
 app.use(express.json());
